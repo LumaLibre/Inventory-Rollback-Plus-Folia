@@ -70,6 +70,11 @@ public class InventoryRollbackPlus extends InventoryRollback {
         String serverVersion = this.getServer().getVersion();
         getLogger().info("Attempting support for version: " + serverVersion);
         MCVersion mcVersion = MCVersion.fromServerVersion(serverVersion);
+        if (mcVersion == null) {
+            mcVersion = MCVersion.getLatest();
+            getLogger().warning("Could not determine server version. Defaulting to latest supported version: " + mcVersion.name());
+        }
+
         BukkitVersion nmsVersion = mcVersion.toBukkitVersion();
         if (nmsVersion == null) {
             getLogger().severe(MessageData.getPluginPrefix() + "\n" +
